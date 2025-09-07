@@ -2,7 +2,7 @@ import { Button } from '@/components/ui'
 import { useAuth } from '@/contexts/AuthContext'
 import { useSidebar } from '@/contexts/SidebarContext'
 import { cn } from '@/lib/utils'
-import { Link, useLocation } from 'wouter'
+import { Link } from 'wouter'
 
 interface MenuItem {
 	label: string
@@ -19,7 +19,6 @@ interface MenuSection {
 export default function Sidebar() {
 	const { user } = useAuth()
 	const { isOpen, isMobile, setSidebarOpen } = useSidebar()
-	const [location] = useLocation()
 
 	// 사용자 역할에 따른 메뉴 구성
 	const getMenuByRole = (): MenuSection[] => {
@@ -31,7 +30,10 @@ export default function Sidebar() {
 				return [
 					{
 						title: '대시보드',
-						items: [{ label: '대시보드', href: '/', icon: '📊' }]
+						items: [
+							{ label: '현황', href: '/dashboard', icon: '📊' },
+							{ label: '일정관리', href: '/schedule', icon: '📅' }
+						]
 					},
 					{
 						title: '소속',
@@ -48,7 +50,7 @@ export default function Sidebar() {
 					{
 						title: '대시보드',
 						items: [
-							{ label: '홈', href: '/', icon: '🏠' },
+							{ label: '홈', href: '/dashboard', icon: '🏠' },
 							{ label: '오늘 일정', href: '/dashboard/today', icon: '📅' }
 						]
 					},
@@ -66,7 +68,7 @@ export default function Sidebar() {
 					{
 						title: '대시보드',
 						items: [
-							{ label: '홈', href: '/', icon: '🏠' },
+							{ label: '홈', href: '/dashboard', icon: '🏠' },
 							{ label: '다가오는 일정', href: '/dashboard/schedule', icon: '📅' }
 						]
 					},
@@ -83,13 +85,6 @@ export default function Sidebar() {
 	}
 
 	const menuSections = getMenuByRole()
-
-	const isActive = (href: string) => {
-		if (href === '/') {
-			return location === '/'
-		}
-		return location.startsWith(href)
-	}
 
 	// 모바일에서 사이드바가 열려있을 때 배경 오버레이
 	const handleOverlayClick = () => {
@@ -127,15 +122,10 @@ export default function Sidebar() {
 										<li key={itemIndex}>
 											<Link href={item.href}>
 												<Button
-													variant={isActive(item.href) ? 'default' : 'ghost'}
-													className={`w-full h-10 ${isOpen ? 'justify-start px-3' : 'justify-center px-2'} ${
-														isActive(item.href)
-															? 'bg-primary text-primary-foreground'
-															: 'text-muted-foreground hover:text-foreground'
-													}`}
+													className={cn('w-full h-10', isOpen ? 'justify-start px-3' : 'justify-center px-2')}
 													title={!isOpen ? item.label : undefined}
 												>
-													<span className={`text-base ${isOpen ? 'mr-3' : ''}`}>{item.icon}</span>
+													<span className={cn('text-base', isOpen && 'mr-3')}>{item.icon}</span>
 													{isOpen && <span className="text-sm">{item.label}</span>}
 												</Button>
 											</Link>

@@ -1,9 +1,9 @@
-import { supabase } from '@/apis/supabaseClient'
 import { useEffect, useState } from 'react'
-import { useLocation } from 'wouter'
+
+import { supabase } from '@/apis/supabaseClient'
+import { navigate } from 'wouter/use-browser-location'
 
 export default function AuthCallback() {
-	const [, setLocation] = useLocation()
 	const [status, setStatus] = useState<'loading' | 'success' | 'error'>('loading')
 	const [errorMessage, setErrorMessage] = useState<string>('')
 
@@ -19,7 +19,7 @@ export default function AuthCallback() {
 					setStatus('error')
 					// 3초 후 로그인 페이지로 리다이렉트
 					setTimeout(() => {
-						setLocation('/auth/login?error=' + encodeURIComponent(error.message))
+						navigate('/auth/login?error=' + encodeURIComponent(error.message))
 					}, 3000)
 					return
 				}
@@ -38,7 +38,7 @@ export default function AuthCallback() {
 						setStatus('error')
 						setErrorMessage('프로필 저장에 실패했습니다.')
 						setTimeout(() => {
-							setLocation('/auth/login')
+							navigate('/auth/login')
 						}, 3000)
 						return
 					}
@@ -46,13 +46,13 @@ export default function AuthCallback() {
 					setStatus('success')
 					// 성공 시 홈으로 리다이렉트
 					setTimeout(() => {
-						setLocation('/')
+						navigate('/dashboard')
 					}, 1500)
 				} else {
 					setStatus('error')
 					setErrorMessage('인증 세션을 찾을 수 없습니다.')
 					setTimeout(() => {
-						setLocation('/auth/login')
+						navigate('/auth/login')
 					}, 3000)
 				}
 			} catch (error) {
@@ -60,13 +60,13 @@ export default function AuthCallback() {
 				setStatus('error')
 				setErrorMessage('예상치 못한 오류가 발생했습니다.')
 				setTimeout(() => {
-					setLocation('/auth/login')
+					navigate('/auth/login')
 				}, 3000)
 			}
 		}
 
 		handleAuthCallback()
-	}, [setLocation])
+	}, [navigate])
 
 	return (
 		<div className="min-h-screen flex items-center justify-center">

@@ -20,3 +20,47 @@ export const signupSchema = z
 
 export type LoginFormData = z.infer<typeof loginSchema>
 export type SignupFormData = z.infer<typeof signupSchema>
+
+// 데이터베이스 스키마 타입 정의
+export type UserRole = 'manager' | 'teacher' | 'student' | 'admin'
+
+export interface Profile {
+	id: string
+	user_id: string
+	name: string | null
+	email: string | null
+	role: UserRole
+	created_at: string
+	updated_at: string
+}
+
+export interface Class {
+	id: string
+	name: string
+	created_at: string
+	updated_at: string
+}
+
+export interface ClassTeacher {
+	class_id: string
+	teacher_id: string
+}
+
+export interface ClassStudent {
+	class_id: string
+	student_id: string
+}
+
+// 확장된 타입들 (관계 데이터 포함)
+export interface ClassWithTeachers extends Class {
+	teachers: Profile[]
+}
+
+export interface ClassWithStudents extends Class {
+	students: Profile[]
+}
+
+export interface ClassWithDetails extends Class {
+	teachers: Profile[]
+	students: Profile[]
+}

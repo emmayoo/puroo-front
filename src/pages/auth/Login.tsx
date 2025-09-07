@@ -1,10 +1,11 @@
-import { Button, Card, CardContent, CardHeader, CardTitle, TextField } from '@/components/ui'
-import { useAuth } from '@/contexts/AuthContext'
-import { loginSchema } from '@/lib/schemas'
 import { createFormHook, createFormHookContexts } from '@tanstack/react-form'
 import { useEffect, useState } from 'react'
 import { Link } from 'wouter'
 import { navigate } from 'wouter/use-browser-location'
+
+import { Button, Card, CardContent, CardHeader, CardTitle, TextField } from '@/components/ui'
+import { useAuth } from '@/contexts/AuthContext'
+import { loginSchema } from '@/lib/schemas'
 
 const { fieldContext, formContext } = createFormHookContexts()
 const { useAppForm } = createFormHook({
@@ -50,7 +51,7 @@ export default function AuthLogin() {
 				return
 			}
 
-			navigate('/')
+			navigate('/dashboard')
 		}
 	})
 
@@ -123,7 +124,7 @@ export default function AuthLogin() {
 						<form.AppField name="id" children={(field) => <field.TextField label="아이디" field={field} />} />
 						<form.AppField
 							name="password"
-							children={(field) => <field.TextField type="password" label="비밀번호" field={field} />}
+							children={(field) => <field.TextField type="password" autoComplete="on" label="비밀번호" field={field} />}
 						/>
 						<form.AppForm>
 							<form.SubmitButton className="w-full" variant="outline" disabled={isLoading}>
@@ -135,7 +136,7 @@ export default function AuthLogin() {
 					<div className="text-center">
 						<p className="text-sm text-gray-600">
 							계정이 없으신가요?{' '}
-							<Link href="/auth/signup" className="text-blue-600 hover:text-blue-700 font-medium">
+							<Link href="/signup" className="text-blue-600 hover:text-blue-700 font-medium">
 								회원가입
 							</Link>
 						</p>

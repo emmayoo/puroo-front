@@ -1,7 +1,8 @@
-import { Layout } from '@/components/layout'
-import { useAuth } from '@/contexts/AuthContext'
 import { useEffect } from 'react'
 import { navigate } from 'wouter/use-browser-location'
+
+import { Layout } from '@/components/layout'
+import { useAuth } from '@/contexts/AuthContext'
 
 interface ProtectedRouteProps {
 	children: React.ReactNode

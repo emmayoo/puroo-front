@@ -21,7 +21,7 @@ const TextField = forwardRef<HTMLInputElement, React.ComponentProps<'input'> & {
 						type={show ? 'text' : type}
 					/>
 					{type === 'password' && (
-						<Button className="absolute right-0 top-1/2 -translate-y-1/2" onClick={() => setShow(!show)}>
+						<Button type="button" className="absolute right-0 top-1/2 -translate-y-1/2" onClick={() => setShow(!show)}>
 							{show ? 'hide' : 'show'}
 						</Button>
 					)}

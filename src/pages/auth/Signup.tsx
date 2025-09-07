@@ -85,11 +85,13 @@ export default function AuthSignup() {
 						<form.AppField name="email" children={(field) => <field.TextField label="이메일" field={field} />} />
 						<form.AppField
 							name="password"
-							children={(field) => <field.TextField type="password" label="비밀번호" field={field} />}
+							children={(field) => <field.TextField type="password" autoComplete="on" label="비밀번호" field={field} />}
 						/>
 						<form.AppField
 							name="confirmPassword"
-							children={(field) => <field.TextField type="password" label="비밀번호 확인" field={field} />}
+							children={(field) => (
+								<field.TextField type="password" autoComplete="on" label="비밀번호 확인" field={field} />
+							)}
 						/>
 						<form.AppForm>
 							<form.SubmitButton className="w-full" variant="outline" disabled={isLoading || success}>
@@ -100,7 +102,7 @@ export default function AuthSignup() {
 					<div className="text-center">
 						<p className="text-sm text-gray-600">
 							이미 계정이 있으신가요?{' '}
-							<Link href="/auth/login" className="text-green-600 hover:text-green-700 font-medium">
+							<Link href="/login" className="text-green-600 hover:text-green-700 font-medium">
 								로그인
 							</Link>
 						</p>
